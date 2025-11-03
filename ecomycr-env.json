@@ -1,0 +1,25 @@
+{
+	"id": "ecomycr-env-8000-uuid",
+	"name": "EcomyCR API (Port 8000)",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "http://app1.localhost:8000/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "pedido_id",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment"
+}

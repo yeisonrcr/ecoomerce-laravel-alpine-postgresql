@@ -1,0 +1,574 @@
+{
+	"info": {
+		"_postman_id": "ecomycr-collection-uuid-fase34",
+		"name": "EcomyCR API (Fase 3.4)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "[Auth] Autenticación",
+			"item": [
+				{
+					"name": "1. Registrar Usuario (Cliente Nuevo)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"usuario\": \"postman_user@test.com\",\n    \"password\": \"password\",\n    \"telefono\": \"99998888\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"register"
+							]
+						},
+						"description": "Crea un nuevo usuario cliente. No requiere autenticación."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Login (Cliente)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Guardar el token de autenticación en la variable de entorno",
+									"pm.environment.set(\"token\", pm.response.json().token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"usuario\": \"postman_user@test.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "Inicia sesión como el cliente recién creado (o test1@test.com) y guarda el token."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Login (Admin)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Guardar el token de autenticación en la variable de entorno",
+									"pm.environment.set(\"token\", pm.response.json().token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"usuario\": \"admin@admin.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "Inicia sesión como el Administrador del Seeder y guarda el token."
+					},
+					"response": []
+				},
+				{
+					"name": "4. Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/logout",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"logout"
+							]
+						},
+						"description": "Cierra la sesión y revoca el token actual."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[Cliente] Flujo Cliente (Fase 2)",
+			"item": [
+				{
+					"name": "1. Ver Configuración (Público)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/configuracion",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"configuracion"
+							]
+						},
+						"description": "Obtiene la config pública del negocio (no requiere auth)."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Ver Menú (Público)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/menu",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"menu"
+							]
+						},
+						"description": "Obtiene el menú público del negocio (no requiere auth)."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Ver mi Perfil",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/user",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user"
+							]
+						},
+						"description": "Obtiene los datos del usuario autenticado."
+					},
+					"response": []
+				},
+				{
+					"name": "4. Actualizar mi Perfil (Teléfono)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"telefono\": \"11112222\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/user/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user",
+								"profile"
+							]
+						},
+						"description": "Actualiza el teléfono del usuario autenticado."
+					},
+					"response": []
+				},
+				{
+					"name": "5. Simular Pedido (Dry Run)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"items\": [\n        {\n            \"id\": 1,\n            \"cantidad\": 2\n        },\n        {\n            \"id\": 2,\n            \"cantidad\": 1\n        }\n    ],\n    \"tipo\": \"delivery\",\n    \"metodo_pago\": \"efectivo\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pedido/dry-run",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"dry-run"
+							]
+						},
+						"description": "Valida un carrito y devuelve totales (no guarda nada)."
+					},
+					"response": []
+				},
+				{
+					"name": "6. Crear Pedido (Delivery)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Guardar el ID del pedido creado para usarlo en otras rutas",
+									"pm.environment.set(\"pedido_id\", pm.response.json().pedido.id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tipo\": \"delivery\",\n    \"metodo_pago\": \"efectivo\",\n    \"telefono_cliente\": \"88887777\",\n    \"ubicacion_lat\": 9.934739,\n    \"ubicacion_long\": -84.087502,\n    \"descripcion_ubicacion\": \"Casa verde frente al parque, Postman\",\n    \"items\": [\n        {\n            \"id\": 1,\n            \"nombre\": \"Baguette Clásica\",\n            \"precio\": 1200,\n            \"cantidad\": 2\n        },\n        {\n            \"id\": 2,\n            \"nombre\": \"Croissant\",\n            \"precio\": 900,\n            \"cantidad\": 1\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pedido/crear",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"crear"
+							]
+						},
+						"description": "Crea un nuevo pedido. Los IDs de items (1, 2) son de los seeders para app1."
+					},
+					"response": []
+				},
+				{
+					"name": "7. Listar mis Pedidos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pedidos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedidos"
+							]
+						},
+						"description": "Muestra el historial de pedidos del usuario."
+					},
+					"response": []
+				},
+				{
+					"name": "8. Ver un Pedido Específico",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pedidos/{{pedido_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedidos",
+								"{{pedido_id}}"
+							]
+						},
+						"description": "Muestra el detalle del pedido creado."
+					},
+					"response": []
+				},
+				{
+					"name": "9. Cancelar Pedido (Cliente)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pedido/{{pedido_id}}/cancelar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"{{pedido_id}}",
+								"cancelar"
+							]
+						},
+						"description": "Cancela el pedido. Solo funciona si el estado es 'entrante' y han pasado menos de 2 minutos."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "[Admin] Flujo Negocio (Fase 3)",
+			"item": [
+				{
+					"name": "1. Ver Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/negocio/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"negocio",
+								"stats"
+							]
+						},
+						"description": "Obtiene las 4 métricas del dashboard (Paso 3.3). Requiere token de ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "2. Ver Kanban (NUEVO)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/negocio/kanban",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"negocio",
+								"kanban"
+							]
+						},
+						"description": "Obtiene los pedidos agrupados por estado para el Kanban (Paso 3.4). Requiere token de ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "3. Aceptar Pedido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pedido/{{pedido_id}}/aceptar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"{{pedido_id}}",
+								"aceptar"
+							]
+						},
+						"description": "Mueve el pedido de 'entrante' a 'preparando'. Requiere token de ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "4. Rechazar Pedido",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/pedido/{{pedido_id}}/rechazar",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"{{pedido_id}}",
+								"rechazar"
+							]
+						},
+						"description": "Mueve el pedido de 'entrante' a 'cancelado'. Requiere token de ADMIN."
+					},
+					"response": []
+				},
+				{
+					"name": "5. Cambiar Estado (Avanzar)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"estado\": \"preparado\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/pedido/{{pedido_id}}/cambiar-estado",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"pedido",
+								"{{pedido_id}}",
+								"cambiar-estado"
+							]
+						},
+						"description": "Mueve el pedido al siguiente estado (preparado, en_camino, entregado). Requiere token de ADMIN."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}

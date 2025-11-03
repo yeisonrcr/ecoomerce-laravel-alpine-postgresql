@@ -1,0 +1,346 @@
+/* ===================================
+   SISTEMA DE PEDIDOS - ESTILO MÓVIL
+   Diseño limpio tipo Uber Eats/DiDi
+   =================================== */
+
+/* --- Variables de Color --- */
+:root {
+    --color-primary: #000000;
+    --color-secondary: #6c757d;
+    --color-background: #f8f9fa;
+    --color-white: #ffffff;
+    --color-border: #e9ecef;
+    --color-text: #212529;
+    --color-text-muted: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-info: #17a2b8;
+}
+
+/* --- Reset y Base --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Header Mejorado --- */
+.navbar {
+    background-color: var(--color-white) !important;
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-brand {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: var(--color-primary) !important;
+    letter-spacing: -0.5px;
+}
+
+/* --- Botones Mejorados --- */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: #333;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 14px;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-white);
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+}
+
+.btn-link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+/* --- Cards Mejoradas --- */
+.card {
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+    margin-bottom: 1.5rem;
+}
+
+.card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-img-top {
+    border-radius: 16px 16px 0 0;
+}
+
+/* --- Badges Mejorados --- */
+.badge {
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* --- Inputs Mejorados --- */
+.form-control {
+    border-radius: 12px;
+    border: 2px solid var(--color-border);
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-control-lg {
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+}
+
+/* --- List Groups --- */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.25rem 1rem;
+    background-color: transparent;
+}
+
+.list-group-item:first-child {
+    border-radius: 12px 12px 0 0;
+}
+
+.list-group-item:last-child {
+    border-radius: 0 0 12px 12px;
+    border-bottom: none;
+}
+
+.list-group-item-action:hover {
+    background-color: var(--color-background);
+}
+
+/* --- Espaciado Mejorado --- */
+.container {
+    padding: 1.5rem;
+}
+
+.my-4 {
+    margin-top: 2rem !important;
+    margin-bottom: 2rem !important;
+}
+
+.mb-4 {
+    margin-bottom: 2rem !important;
+}
+
+.p-4 {
+    padding: 2rem !important;
+}
+
+.p-5 {
+    padding: 2.5rem !important;
+}
+
+/* --- Footer Mejorado --- */
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* --- Dropdown Mejorado --- */
+.dropdown-menu {
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--color-background);
+}
+
+/* --- Modal Mejorado --- */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem;
+}
+
+/* --- Cursor Pointer --- */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* --- Alertas Mejoradas --- */
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+/* --- Spinner --- */
+.spinner-border {
+    border-width: 3px;
+}
+
+/* --- Sticky Top --- */
+.sticky-top {
+    top: 20px;
+}
+
+/* --- Progress Bar --- */
+.progress {
+    border-radius: 10px;
+    background-color: var(--color-border);
+}
+
+.progress-bar {
+    background-color: var(--color-primary);
+}
+
+/* --- Tabs --- */
+.nav-tabs {
+    border-bottom: 2px solid var(--color-border);
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: var(--color-text-muted);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .p-md-5 {
+        padding: 1.5rem !important;
+    }
+    
+    .btn-lg {
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* --- Mejoras Adicionales --- */
+.shadow-sm {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.rounded {
+    border-radius: 12px !important;
+}
+
+.rounded-pill {
+    border-radius: 50px !important;
+}
+
+.text-capitalize {
+    text-transform: capitalize;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+.fw-semibold {
+    font-weight: 600 !important;
+}
+
+/* --- Carrito Badge --- */
+.position-relative .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+}
